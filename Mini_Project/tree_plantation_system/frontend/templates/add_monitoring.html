@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Monitoring Record</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+<body>
+
+<h2>Tree Monitoring Update</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Plantation ID:</label><br>
+    <input type="number" name="plantation_id" required><br><br>
+
+    <label>Status:</label><br>
+    <select name="status" required>
+        <option value="Alive">Alive</option>
+        <option value="Dead">Dead</option>
+        <option value="At Risk">At Risk</option>
+    </select><br><br>
+
+    <label>Height (cm):</label><br>
+    <input type="number" name="height_cm" required><br><br>
+
+    <label>Inspection Date:</label><br>
+    <input type="date" name="inspection_date" required><br><br>
+
+    <label>Remarks:</label><br>
+    <textarea name="remarks"></textarea><br><br>
+
+    <button type="submit">Save Monitoring Data</button>
+</form>
+
+{% if message %}
+<p style="color: green;">{{ message }}</p>
+{% endif %}
+
+</body>
+</html>

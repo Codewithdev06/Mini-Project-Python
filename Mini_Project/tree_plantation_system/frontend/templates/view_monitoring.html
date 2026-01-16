@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Monitoring Records</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+<body>
+
+<h2>Tree Monitoring Records</h2>
+
+<table border="1" cellpadding="6">
+<tr>
+    <th>Plantation ID</th>
+    <th>Species</th>
+    <th>Status</th>
+    <th>Height (cm)</th>
+    <th>Inspection Date</th>
+    <th>Remarks</th>
+</tr>
+
+{% for r in records %}
+<tr>
+    <td>{{ r.plantation.id }}</td>
+    <td>{{ r.plantation.species }}</td>
+    <td>{{ r.status }}</td>
+    <td>{{ r.height_cm }}</td>
+    <td>{{ r.inspection_date }}</td>
+    <td>{{ r.remarks }}</td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="6">No monitoring records found</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</body>
+</html>

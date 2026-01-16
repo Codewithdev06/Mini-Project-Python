@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Tree Plantation</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+
+</head>
+<body>
+
+<h2>Add Tree Plantation Record</h2>
+
+<form method="POST">
+    {% csrf_token %}
+
+    <label>Tree Species:</label><br>
+    <input type="text" name="species" required><br><br>
+
+    <label>Number of Trees:</label><br>
+    <input type="number" name="count" required><br><br>
+
+    <label>Location:</label><br>
+    <input type="text" name="location" required><br><br>
+
+    <label>Plantation Date:</label><br>
+    <input type="date" name="plantation_date" required><br><br>
+
+    <label>Planted By:</label><br>
+    <input type="text" name="planted_by" required><br><br>
+
+    <button type="submit">Save Record</button>
+</form>
+
+{% if message %}
+<p style="color: green;">{{ message }}</p>
+{% endif %}
+
+</body>
+</html>
